@@ -1,0 +1,150 @@
+travel-budget-plannerindex.html
+style.css
+script.js<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Travel Budget Planner</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+<h1>Travel Budget Planner</h1>
+
+<div class="container">
+
+<label>Enter your money (RWF)</label>
+<input type="number" id="money">
+
+<label>Start location</label>
+<input type="text" id="start" placeholder="Example: Kigali">
+
+<label>Destination</label>
+<input type="text" id="destination" placeholder="Example: Huye">
+
+<label>Transport type</label>
+
+<select id="transport">
+<option value="bus">Bus</option>
+<option value="motorcycle">Motorcycle</option>
+<option value="taxi">Taxi</option>
+<option value="bicycle">Bicycle</option>
+</select>
+
+<button onclick="calculateTrip()">Calculate Trip</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<div id="map"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+background:white;
+width:320px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+button{
+background:#27ae60;
+color:white;
+border:none;
+padding:10px;
+width:95%;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e8449;
+}
+
+#map{
+height:400px;
+width:90%;
+margin:auto;
+margin-top:20px;
+}let map = L.map('map').setView([-1.9441,30.0619], 7);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+function calculateTrip(){
+
+let money = document.getElementById("money").value
+let start = document.getElementById("start").value
+let destination = document.getElementById("destination").value
+let transport = document.getElementById("transport").value
+
+let pricePerKm = 0
+
+if(transport==="bus"){
+pricePerKm=40
+}
+
+else if(transport==="motorcycle"){
+pricePerKm=120
+}
+
+else if(transport==="taxi"){
+pricePerKm=250
+}
+
+else if(transport==="bicycle"){
+pricePerKm=5
+}
+
+let distance = Math.floor(Math.random()*150)+10
+
+let cost = distance * pricePerKm
+
+let result = document.getElementById("result")
+
+if(money>=cost){
+
+let remaining = money - cost
+
+result.innerHTML =
+"Trip: "+start+" → "+destination+
+"<br>Distance: "+distance+" km"+
+"<br>Transport: "+transport+
+"<br>Cost: "+cost+" RWF"+
+"<br>Remaining money: "+remaining+" RWF"
+
+}
+
+else{
+
+result.innerHTML =
+"❌ You do not have enough money for this trip.<br>"+
+"Estimated cost: "+cost+" RWF"
+
+}
+
+}index.html
